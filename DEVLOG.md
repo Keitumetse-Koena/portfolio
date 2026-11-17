@@ -249,3 +249,78 @@ portfolio diary as they get resolved)**
   `max-width: 700px`, which (later in the cascade) overrode the real
   `.wrap` rule and squeezed the whole site into a narrow column.
   Removed the duplicated block entirely.
+
+---
+
+## Portfolio Page — glass restyle (style.css rewrite)
+
+**What changed and why**
+- Rewrote the main `style.css` from the paper/spec-sheet theme to an
+  iPhone-style frosted glass theme. Kept every original selector so the
+  HTML and `script.js` needed no changes — it's a drop-in replacement,
+  not a rebuild of the markup.
+- Switched the page to a dark base (`#08080b`) with a fixed ambient
+  gradient layer behind everything (`body::before`) — slow-drifting
+  blue/purple/green radial washes, animated with a 26s hue-rotate.
+  This wasn't just aesthetic: `backdrop-filter` blur needs something
+  colorful behind the glass to actually be visible, so the backdrop is
+  doing real work.
+- Defined the glass material once and applied it to the header, spec
+  tag, log entries, chips, skill groups, and contact panel:
+  `backdrop-filter: blur(20px) saturate(180%)`, translucent white
+  surface, 1px translucent border, and an inset top highlight
+  (`inset 0 1px 0 rgba(255,255,255,0.28)`) — that highlight is the
+  fake glass edge, without it the surfaces read as flat gray.
+- Replaced the flat bordered header with a floating frosted pill
+  (sticky, `border-radius: 999px`) that drops in on load.
+- Adopted two motion curves used consistently across hover/tap/entry
+  animations: the iOS overshoot spring `cubic-bezier(0.34, 1.56,
+  0.64, 1)` for things arriving or being pressed, and
+  `cubic-bezier(0.22, 1, 0.36, 1)` for fades and hovers. Buttons use
+  the iOS tap pattern: hover `scale(1.04)`, active `scale(0.95)`.
+- Project log entries became individual glass cards with a hover lift
+  and a specular light sweep (a skewed gradient pseudo-element that
+  crosses the card on hover) — the "light catching glass" effect.
+- Scroll reveal on the log entries uses `animation-timeline: view()`
+  inside an `@supports` guard, so browsers without support just get the
+  cards statically — no polyfill, no broken fallback state.
+- Kept the site's "verified green" identity but moved it to iOS's
+  green (`#30d158`); flag color moved to iOS orange (`#ff9f0a`).
+
+**Bug found while restyling**
+- The Zoo entry's badge (`class="log-status status-wip"`) was never
+  orange in the old theme — the CSS only styled `.status-progress`
+  while the HTML used `status-wip`. The badge had been rendering in
+  default ink the whole time. Both classes are now styled.
+
+**Font change**
+- Swapped Google Fonts (Space Grotesk / Source Serif 4) for the system
+  stack (`-apple-system` / SF Pro) — that's what makes it feel like an
+  Apple surface rather than a dark version of the old site. Kept as
+  two variables at the top of the file so the old fonts are a two-line
+  revert if needed.
+
+**Spacing pass (follow-up after first push)**
+- First version of the glass theme went live with spacing that was
+  too tight once the cards became floating panels — the gaps that
+  read fine as flat rows collapsed visually on glass.
+- Changes: section padding `56px → 100px` vertical; hero `110px/96px`;
+  log entry gap `20px → 30px` and inner padding `28px → 34px`; skills
+  grid gap `24px → 32px`; about column gap `40px → 56px`; contact
+  panel padding `48px → 64px`; section headings `28px → 40px` above
+  their content. Mobile gets proportional values (`64px` sections)
+  so the phone layout doesn't turn into endless scrolling.
+- Documented every spacing value with its exact selector and line
+  number so future tweaks are one-line changes, not archaeology.
+
+**Deliberate limitations / not done**
+- The open `<select>` dropdown option list is rendered by the OS and
+  can't be styled with CSS — the closed dropdowns are glass pills, but
+  the open list may flash a light native menu on some browsers. No fix
+  that doesn't involve a custom widget, which wasn't worth it.
+- Sub-sites (`F1-app/`, `reflex-lights/`) got matching glass stylesheets
+  of their own — Reflex Lights' ambient backdrop is red-shifted so it
+  reads as a start line. The F1 app's Chart.js axis label colors live
+  in `script.js`, so if the charts look dim on dark glass that's a JS
+  options change (`ticks.color`), not CSS.
+

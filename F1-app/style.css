@@ -1,23 +1,54 @@
+/* =========================================================
+   F1 DATA EXPLORER — GLASS EDITION (iOS style)
+   Drop-in replacement: same selectors, no HTML/JS changes.
+   ========================================================= */
 :root {
-  --paper: #E7E4DA;
-  --paper-raised: #EFEDE5;
-  --ink: #1C211D;
-  --ink-soft: #4B4F47;
-  --line: #C6C1AF;
-  --accent: #2B5F4D;
-  --flag: #B35E28;
-  --font-display: 'Space Grotesk', system-ui, sans-serif;
-  --font-body: 'Source Serif 4', Georgia, serif;
+  --paper: #08080b;
+  --paper-raised: rgba(255, 255, 255, 0.06);
+  --ink: #f5f5f7;
+  --ink-soft: rgba(245, 245, 247, 0.62);
+  --line: rgba(255, 255, 255, 0.14);
+  --accent: #30d158;                                   /* iOS green */
+  --flag: #ff9f0a;                                     /* iOS orange */
+  --glass-hi: rgba(255, 255, 255, 0.28);
+  --glass-border: rgba(255, 255, 255, 0.16);
+  --font-display: -apple-system, BlinkMacSystemFont, "SF Pro Display", "Segoe UI", system-ui, sans-serif;
+  --font-body: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", system-ui, sans-serif;
+  --radius: 18px;
+  --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --shadow-card: 0 12px 40px rgba(0, 0, 0, 0.45);
 }
 
 * { box-sizing: border-box; }
 
+/* ============ AMBIENT BACKDROP ============ */
 body {
   margin: 0;
   background: var(--paper);
   color: var(--ink);
   font-family: var(--font-body);
   line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(ellipse 70% 45% at 15% 8%,  rgba(41, 151, 255, 0.20), transparent),
+    radial-gradient(ellipse 55% 40% at 85% 25%, rgba(191, 90, 242, 0.16), transparent),
+    radial-gradient(ellipse 60% 45% at 70% 85%, rgba(48, 209, 88, 0.12), transparent),
+    radial-gradient(ellipse 45% 35% at 25% 70%, rgba(255, 159, 10, 0.08), transparent),
+    #08080b;
+  animation: bgDrift 26s var(--ease-out) infinite alternate;
+}
+
+@keyframes bgDrift {
+  from { filter: hue-rotate(0deg) brightness(1); }
+  to   { filter: hue-rotate(24deg) brightness(1.12); }
 }
 
 .wrap {
@@ -26,10 +57,11 @@ body {
   padding: 0 24px 60px;
 }
 
+/* ============ HEADER ============ */
 .app-header {
   max-width: 900px;
   margin: 0 auto;
-  padding: 40px 24px 24px;
+  padding: 48px 24px 28px;
   border-bottom: 1px solid var(--line);
 }
 
@@ -38,14 +70,20 @@ body {
   font-size: 0.85rem;
   color: var(--ink-soft);
   text-decoration: none;
+  transition: color 0.2s var(--ease-out);
 }
 
 .back-link:hover { color: var(--accent); }
 
 .app-header h1 {
   font-family: var(--font-display);
-  font-size: 1.8rem;
+  font-size: 1.9rem;
   margin: 12px 0 8px;
+  letter-spacing: -0.02em;
+  background: linear-gradient(180deg, #fff 35%, rgba(255, 255, 255, 0.55));
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 
 .app-sub {
@@ -56,6 +94,7 @@ body {
 
 .app-sub a { color: var(--accent); }
 
+/* ============ CONTROLS ============ */
 .controls {
   display: flex;
   gap: 16px;
@@ -79,33 +118,48 @@ body {
 select {
   font-family: var(--font-body);
   font-size: 0.95rem;
-  padding: 8px 10px;
-  border: 1px solid var(--line);
-  border-radius: 3px;
-  background: var(--paper-raised);
+  padding: 10px 14px;
+  border: 1px solid var(--glass-border);
+  border-radius: 12px;
+  background: rgba(255, 255, 255, 0.08);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
   color: var(--ink);
   min-width: 180px;
+  cursor: pointer;
+  transition: border-color 0.2s var(--ease-out), box-shadow 0.2s var(--ease-out);
 }
 
+select:hover, select:focus {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgba(48, 209, 88, 0.2);
+  outline: none;
+}
+
+/* ============ BUTTONS ============ */
 .btn-load {
   font-family: var(--font-display);
   font-size: 0.9rem;
-  background: var(--ink);
-  color: var(--paper);
-  border: 1px solid var(--ink);
-  border-radius: 3px;
-  padding: 10px 20px;
+  font-weight: 600;
+  background: var(--accent);
+  color: #04140a;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 11px 22px;
   cursor: pointer;
-}
-
-.btn-load:disabled {
-  opacity: 0.4;
-  cursor: not-allowed;
+  transition: transform 0.5s var(--spring), box-shadow 0.3s var(--ease-out), opacity 0.2s;
 }
 
 .btn-load:not(:disabled):hover {
-  background: var(--accent);
-  border-color: var(--accent);
+  transform: scale(1.05);
+  box-shadow: 0 8px 32px rgba(48, 209, 88, 0.35);
+}
+
+.btn-load:active { transform: scale(0.95); }
+
+.btn-load:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
 }
 
 .status-msg {
@@ -117,6 +171,7 @@ select {
 
 .status-msg.is-error { color: var(--flag); }
 
+/* ============ TABLES ============ */
 .laps-table {
   width: 100%;
   border-collapse: collapse;
@@ -124,39 +179,41 @@ select {
   font-size: 0.9rem;
 }
 
-.laps-table th {
+.laps-table th,
+.data-table th, .auto-table th {
   font-family: var(--font-display);
   text-align: left;
   font-size: 0.75rem;
   color: var(--ink-soft);
   padding: 10px 8px;
   border-bottom: 1px solid var(--line);
+  white-space: nowrap;
 }
 
-.laps-table td {
+.laps-table td,
+.data-table td, .auto-table td {
   padding: 8px;
   border-bottom: 1px solid var(--line);
 }
 
-.laps-table tbody tr {
-  cursor: pointer;
-}
+.laps-table tbody tr,
+.data-table tbody tr { cursor: pointer; }
 
-.laps-table tbody tr:hover td {
-  background: var(--paper-raised);
-}
+.laps-table tbody tr:hover td,
+.data-table tbody tr:hover td { background: rgba(255, 255, 255, 0.05); }
 
-.laps-table tr.fastest-lap td {
+.laps-table tr.fastest-lap td,
+.data-table tr.fastest-lap td {
   color: var(--accent);
   font-weight: 600;
 }
 
-.laps-table tr.fastest-lap td:first-child::after {
-  content: " ★";
-}
+.laps-table tr.fastest-lap td:first-child::after,
+.data-table tr.fastest-lap td:first-child::after { content: " ★"; }
 
-.laps-table tr.is-selected td {
-  background: var(--paper-raised);
+.laps-table tr.is-selected td,
+.data-table tr.is-selected td {
+  background: rgba(48, 209, 88, 0.1);
   border-bottom: 2px solid var(--accent);
 }
 
@@ -167,6 +224,7 @@ select {
   margin: 10px 2px 0;
 }
 
+/* ============ TELEMETRY ============ */
 .telemetry {
   margin-top: 48px;
   padding-top: 32px;
@@ -203,9 +261,12 @@ select {
 
 .stat-block {
   background: var(--paper-raised);
-  border: 1px solid var(--line);
-  border-radius: 3px;
-  padding: 10px 16px;
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card), inset 0 1px 0 var(--glass-hi);
+  padding: 12px 18px;
   min-width: 110px;
 }
 
@@ -223,42 +284,55 @@ select {
   color: var(--ink);
 }
 
-.chart-wrap {
+.chart-wrap,
+.table-scroll {
   background: var(--paper-raised);
-  border: 1px solid var(--line);
-  border-radius: 3px;
-  padding: 16px;
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card), inset 0 1px 0 var(--glass-hi);
 }
 
-/* =========================================================
-   TABS
-   ========================================================= */
+.chart-wrap { padding: 20px; }
+
+/* ============ TABS ============ */
 .tab-bar {
   display: flex;
-  gap: 6px;
+  gap: 8px;
   flex-wrap: wrap;
-  margin: 20px 0;
-  padding-bottom: 16px;
+  margin: 24px 0;
+  padding-bottom: 20px;
   border-bottom: 1px solid var(--line);
 }
 
-.tab-btn {
+.tab-btn, .toggle-btn {
   font-family: var(--font-display);
   font-size: 0.8rem;
-  background: transparent;
-  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.06);
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid var(--glass-border);
   border-radius: 999px;
-  padding: 6px 14px;
+  padding: 7px 15px;
   cursor: pointer;
   color: var(--ink-soft);
+  transition: all 0.4s var(--spring);
 }
 
-.tab-btn:hover { border-color: var(--accent); color: var(--ink); }
+.tab-btn:hover, .toggle-btn:hover {
+  transform: scale(1.06);
+  color: var(--ink);
+  border-color: var(--accent);
+}
+
+.tab-btn:active, .toggle-btn:active { transform: scale(0.94); }
 
 .tab-btn.is-active {
-  background: var(--ink);
-  border-color: var(--ink);
-  color: var(--paper);
+  background: var(--accent);
+  border-color: transparent;
+  color: #04140a;
+  font-weight: 600;
 }
 
 .replay-toggle {
@@ -267,23 +341,11 @@ select {
   margin-left: 12px;
 }
 
-.toggle-btn {
-  font-family: var(--font-display);
-  font-size: 0.8rem;
-  background: transparent;
-  border: 1px solid var(--line);
-  border-radius: 999px;
-  padding: 6px 14px;
-  cursor: pointer;
-  color: var(--ink-soft);
-}
-
-.toggle-btn:hover { border-color: var(--accent); color: var(--ink); }
-
 .toggle-btn.is-active {
   background: var(--accent);
-  border-color: var(--accent);
-  color: var(--paper);
+  border-color: transparent;
+  color: #04140a;
+  font-weight: 600;
 }
 
 .tab-panel { display: none; }
@@ -296,9 +358,7 @@ select {
   margin: 0 0 14px;
 }
 
-/* =========================================================
-  GENERIC DATA TABLES
-   ========================================================= */
+/* ============ GENERIC DATA TABLES ============ */
 .data-table, .auto-table {
   width: 100%;
   border-collapse: collapse;
@@ -306,33 +366,9 @@ select {
   font-size: 0.9rem;
 }
 
-.data-table th, .auto-table th {
-  font-family: var(--font-display);
-  text-align: left;
-  font-size: 0.75rem;
-  color: var(--ink-soft);
-  padding: 10px 8px;
-  border-bottom: 1px solid var(--line);
-  white-space: nowrap;
-}
-
-.data-table td, .auto-table td {
-  padding: 8px;
-  border-bottom: 1px solid var(--line);
-}
-
-.data-table tbody tr { cursor: pointer; }
-.data-table tbody tr:hover td { background: var(--paper-raised); }
-.data-table tr.fastest-lap td { color: var(--accent); font-weight: 600; }
-.data-table tr.fastest-lap td:first-child::after { content: " ★"; }
-.data-table tr.is-selected td { background: var(--paper-raised); border-bottom: 2px solid var(--accent); }
-
 .table-scroll {
   overflow-x: auto;
-  background: var(--paper-raised);
-  border: 1px solid var(--line);
-  border-radius: 3px;
-  padding: 4px 12px;
+  padding: 8px 16px;
 }
 
 .table-empty {
@@ -342,23 +378,40 @@ select {
   padding: 16px 4px;
 }
 
-/* =========================================================
-   RADIO LIST
-   ========================================================= */
-.radio-list { display: flex; flex-direction: column; gap: 10px; }
+/* ============ TEAM RADIO ============ */
+.radio-list { display: flex; flex-direction: column; gap: 12px; }
 
 .radio-item {
   background: var(--paper-raised);
-  border: 1px solid var(--line);
-  border-radius: 3px;
-  padding: 12px 16px;
+  -webkit-backdrop-filter: blur(20px) saturate(180%);
+  backdrop-filter: blur(20px) saturate(180%);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-card), inset 0 1px 0 var(--glass-hi);
+  padding: 14px 18px;
 }
 
 .radio-item .radio-meta {
   font-family: var(--font-display);
   font-size: 0.75rem;
   color: var(--ink-soft);
-  margin-bottom: 6px;
+  margin-bottom: 8px;
 }
 
 .radio-item audio { width: 100%; }
+
+/* ============ SCROLLBAR ============ */
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.15);
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover { background: rgba(255, 255, 255, 0.25); }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.15s !important;
+  }
+}

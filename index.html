@@ -67,20 +67,14 @@
       <button class="filter-chip is-active" data-filter="all">All</button>
       <button class="filter-chip" data-filter="frontend">Front-end</button>
       <button class="filter-chip" data-filter="js">JavaScript</button>
-      <button class="filter-chip" data-filter="data">Data</button>
     </div>
       <!-- ============ WORK/PROJECT LOG ============ -->
 
-
     <ol class="log-list" id="logList">
 
-      <! -- 01 - Revolutions, standalone site -->
+      <!-- 01 - Revolutions, standalone site -->
       <li class="log-entry" data-tags="frontend" id="proj-revs">
         <span class="log-index">01</span>
-        <div class="log-thumb">
-          <!-- swap for a real screenshot, e.g. projects/revolutions/thumb.png -->
-          <span class="log-thumb-placeholder">Screenshot</span>
-        </div>
         <div class="log-body">
           <div class="log-heading-row">
             <h3>Revolutions Youth - Liberty Church</h3>
@@ -102,10 +96,6 @@
 <!-- 02 - 3 JS Fundamentals -->
       <li class="log-entry" data-tags="js frontend" id="proj-fundamentals">
         <span class="log-index">02</span>
-        <div class="log-thumb">
-          <!-- swap for a real screenshot, e.g. projects/js-fundamentals/thumb.png -->
-          <span class="log-thumb-placeholder">Screenshot</span>
-        </div>
         <div class="log-body">
           <div class="log-heading-row">
             <h3>JS fundamentals: three small tools</h3>
@@ -133,13 +123,9 @@
         </div>
       </li>
 
-      <! -- 03 - zoo project, standalone, in progress -->
+      <!-- 03 - zoo project, standalone, in progress -->
       <li class="log-entry" data-tags="frontend" id="proj-zoo">
         <span class="log-index">03</span>
-        <div class="log-thumb">
-          <!-- swap for a real screenshot, e.g. projects/zoo/thumb.png -->
-          <span class="log-thumb-placeholder">Screenshot</span>
-        </div>
         <div class="log-body">
           <div class="log-heading-row">
             <h3>Zoo project</h3>
@@ -160,67 +146,7 @@
           </div>
         </div>
       </li>
-
-      <! -- 04 - Data project, planned -->
-          <li class="log-entry" data-tags="js frontend data" id="proj-f1">
-        <span class="log-index">04</span>
-        <div class="log-thumb">
-          <!-- swap for a real screenshot, e.g. projects/data-project/thumb.png -->
-          <span class="log-thumb-placeholder">Screenshot</span>
-        </div>
-        <div class="log-body">
-          <div class="log-heading-row">
-            <h3>F1 Data Explorer</h3>
-          </div>
-          <p class="log-desc">
-            A multi-endpoint F1 data app built on the free OpenF1 API. 
-            Pick a season, session, and driver, and it drives 13 wired-up endpoints: 
-            lap times, full car telemetry (speed/throttle/brake charted per lap), 
-            an animated track-position replay with real-time and sped-up modes, 
-            weather, tyre stints, pit stops, race position, gaps/intervals, race control messages, 
-            overtakes, session results, and team radio audio playback. 
-            Two endpoints — Starting Grid and Championship standings — are wired up but currently 
-            return 404s from OpenF1's side rather than working; left visible with honest error states 
-            instead of hidden, and logged as an open item to investigate.
-          </p>
-            <ul class="log-tags">
-              <li>JavaScript</li>
-              <li>REST API</li>
-              <li>Chart.js</li>
-            </ul>
-          <div class="log-links">
-          <a href="F1-app/index.html" target="_blank">View project →</a>
-          </div>
-        </div>
-      </li>
-
-    <!-- 05 - Data project, planned -->
-    <li class="log-entry" data-tags="js frontend" id="proj-reflex">
-  <span class="log-index">05</span>
-  <div class="log-thumb">
-    <span class="log-thumb-placeholder">Screenshot</span>
-  </div>
-  <div class="log-body">
-    <div class="log-heading-row">
-      <h3>Reflex Lights</h3>
-      <span class="log-status status-ok">Live</span>
-    </div>
-    <p class="log-desc">
-      A reaction-time game modelled on an F1 start sequence — five lights
-      fill in, then go dark at an unpredictable moment. Tracks reaction
-      time in milliseconds and penalizes jump starts, same as a real one.
-    </p>
-    <ul class="log-tags">
-      <li>JavaScript</li>
-      <li>Timing / state</li>
-      <li>localStorage</li>
-    </ul>
-    <div class="log-links">
-      <a href="reflex-lights/index.html" target="_blank">Play →</a>
-    </div>
-  </div>
-</li>
-</ol>
+    </ol>
   </section>
 
   <!-- ============ ABOUT ============ -->
@@ -230,13 +156,13 @@
     </div>
     <div class="about-grid">
       <p class="about-text">
-        <!-- Replace with real background. Keep it specific: what you've built,
-            where, and what you're moving toward — not a list of adjectives. -->
+
         I came into development through QA documentation work, which is why
         I care more about whether something actually works than whether it
         looks finished. Outside of client work I'm building toward data
         analysis — most recently through the FNB App Academy coding programme.
       </p>
+      
       <ul class="about-facts">
         <li><span>Qualifications</span>FNB App Academy (NQF 5) · Generic Management (NQF 4) · End User Computing (NQF 3)</li>
         <li><span>Recent</span>QA documentation — Becton Dickinson (Africa/EMEA)</li>
@@ -247,14 +173,17 @@
 
   <!-- ============ SKILLS ============ -->
   <section id="skills" class="skills wrap">
+    <div class="section-head">
+      <h2>Skills</h2>
+    </div>
    <div class="skills-grid">
   <div class="skill-group">
   <h3>Build</h3>
   <ul>
     <li><a href="#proj-fundamentals">HTML / CSS</a></li>
-    <li><a href="F1-app/index.html?tab=laps&autoload=1">JavaScript (DOM, fetch)</a></li>
-    <li><a href="F1-app/index.html?tab=weather">REST API integration</a></li>
-    <li><a href="F1-app/index.html?tab=location&autoload=1">Data visualization (Chart.js, canvas)</a></li>
+    <li><a href="#proj-fundamentals">JavaScript (DOM, events)</a></li>
+    <li><a href="https://github.com/Keitumetse-Koena" target="_blank">REST API integration</a></li>
+    <li><a href="https://github.com/Keitumetse-Koena" target="_blank">Data visualization (Chart.js, canvas)</a></li>
     <li><a href="https://github.com/Keitumetse-Koena/portfolio" target="_blank">Git & GitHub</a></li>
   </ul>
 </div>

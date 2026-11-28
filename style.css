@@ -63,7 +63,8 @@ body::before {
 .wrap {
   max-width: var(--max-width);
   margin: 0 auto;
-  padding: 0 24px;
+  padding-left: 24px;   /* was 'padding: 0 24px', which zeroed every section's vertical padding */
+  padding-right: 24px;
 }
 
 h1, h2, h3 {
@@ -175,8 +176,8 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   display: grid;
   grid-template-columns: 1.5fr 1fr;
   gap: 48px;
-  padding-top: 110px;
-  padding-bottom: 96px;
+  padding-top: 90px;
+  padding-bottom: 40px;
   align-items: start;
 }
 
@@ -209,6 +210,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
 .hero-actions {
   display: flex;
   gap: 12px;
+  flex-wrap: wrap;
   animation: fadeUp 0.9s var(--ease-out) 0.5s both;
 }
 
@@ -309,7 +311,7 @@ ul, ol { margin: 0; padding: 0; list-style: none; }
   margin: 0;
 }
 
-section { padding: 100px 0; }
+section { padding: 72px 0; }
 
 /* ============ WORK LOG — glass cards ============ */
 .log-filters {
@@ -326,6 +328,7 @@ section { padding: 100px 0; }
   padding: 8px 18px;
   cursor: pointer;
   color: var(--ink-soft);
+  box-shadow: inset 0 1px 0 var(--glass-hi);
   transition: all 0.4s var(--spring);
 }
 
@@ -344,17 +347,16 @@ section { padding: 100px 0; }
   font-weight: 600;
 }
 
-.log-list { border-top: none; }
+.log-list { display: grid; gap: 28px; }
 
 .log-entry {
   position: relative;
   overflow: hidden;                 /* contains the shine sweep */
   display: grid;
-  grid-template-columns: 40px 180px 1fr;
+  grid-template-columns: 40px 1fr;
   gap: 24px;
   align-items: start;
   padding: 34px;
-  margin-bottom: 30px;
   border-radius: var(--radius);
   transition: transform 0.6s var(--spring), box-shadow 0.4s var(--ease-out);
 }
@@ -383,7 +385,7 @@ section { padding: 100px 0; }
 /* scroll reveal (progressive enhancement) */
 @supports (animation-timeline: view()) {
   .log-entry {
-    animation: cardIn 0.9s var(--spring) both;
+    animation: cardIn 0.9s var(--spring) backwards;
     animation-timeline: view();
     animation-range: entry 0% entry 35%;
   }
@@ -398,29 +400,6 @@ section { padding: 100px 0; }
   font-size: 0.85rem;
   color: var(--ink-soft);
   padding-top: 4px;
-}
-
-.log-thumb {
-  aspect-ratio: 4/3;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px dashed var(--line);
-  border-radius: 12px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  overflow: hidden;
-}
-
-.log-thumb img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
-.log-thumb-placeholder {
-  font-family: var(--font-display);
-  font-size: 0.75rem;
-  color: var(--ink-soft);
 }
 
 .log-heading-row {
@@ -629,17 +608,16 @@ section { padding: 100px 0; }
 
   .site-header.is-open .site-nav { display: flex; }
 
-  section { padding: 64px 0; }
+  section { padding: 48px 0; }
 
   .hero {
     grid-template-columns: 1fr;
-    padding-top: 72px;
-    padding-bottom: 64px;
+    padding-top: 56px;
+    padding-bottom: 24px;
   }
 
-  .log-entry { grid-template-columns: 1fr; }
+  .log-entry { grid-template-columns: 1fr; gap: 6px; padding: 24px; }
   .log-index { padding-top: 0; }
-  .log-thumb { max-width: 200px; }
   .about-grid { grid-template-columns: 1fr; }
   .skills-grid { grid-template-columns: 1fr; }
   .contact-inner { padding: 40px 24px; }
